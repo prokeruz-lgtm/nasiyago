@@ -49,6 +49,8 @@ textarea {
   place-items: center;
   font-weight: 800;
   font-size: 20px;
+  object-fit: cover;
+  object-position: center;
 }
 
 .brand strong,
@@ -489,6 +491,14 @@ textarea {
   display: none;
 }
 
+.topbar-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: none;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     display: block;
@@ -527,15 +537,36 @@ textarea {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .bottom-nav {
-    display: flex;
-    position: fixed;
-    z-index: 70;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 66px;
-    background: var(--bg-card);
-    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    width: 100%;
+    padding: 6px 4px env(safe-area-inset-bottom, 4px);
+  }
+  .bottom-nav button {
+    min-width: 0;
+    width: 100%;
+    height: 52px;
+    padding: 4px 2px;
+    overflow: hidden;
+  }
+  .bottom-nav button span {
+    font-size: 17px;
+    line-height: 18px;
+  }
+  .bottom-nav button small {
+    max-width: 100%;
+    font-size: 10px;
+    line-height: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bottom-nav .bottom-add {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    justify-self: center;
   }
 }
 
@@ -628,6 +659,12 @@ textarea {
 @media (max-width: 420px) {
   .kpi-grid,
   .stats-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-card {
+    min-height: 88px;
+  }
+  .bottom-nav button small {
+    font-size: 9px;
   }
 }

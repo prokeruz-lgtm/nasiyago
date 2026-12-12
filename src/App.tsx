@@ -73,14 +73,14 @@ function App() {
   return <div className="app-shell">
     {drawer && <div className="drawer-backdrop" onClick={() => setDrawer(false)} />}
     <aside className={`sidebar ${drawer ? 'open' : ''}`}>
-      <div className="brand"><div className="brand-mark">N</div><div><strong>NasiyaGo</strong><span>Admin Panel</span></div></div>
+      <div className="brand"><img className="brand-mark" src="/pwa-192x192.png" alt="NasiyaGo" /><div><strong>NasiyaGo</strong><span>Admin Panel</span></div></div>
       <nav>{navItems.map(item => <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => { setPage(item.id); setDrawer(false); }}><span className="nav-icon">{item.icon}</span>{item.label}</button>)}</nav>
       <div className="sidebar-foot"><span className="status-dot" /> Tizim faol</div>
     </aside>
 
     <main className="main">
       <header className="topbar">
-        <div className="topbar-left"><button className="menu-button" onClick={() => setDrawer(true)}>☰</button><h1>{pageTitle}</h1></div>
+        <div className="topbar-left"><button className="menu-button" onClick={() => setDrawer(true)}>☰</button><img className="topbar-logo" src="/pwa-192x192.png" alt="" /><h1>{pageTitle}</h1></div>
         <div className="topbar-actions">
           <button className="btn primary top-new" onClick={() => setCustomerModal('new')}>＋ Yangi mijoz</button>
           <button className="btn secondary desktop-action" onClick={exportJson}>↓ JSON Eksport</button>
